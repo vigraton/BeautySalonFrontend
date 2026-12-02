@@ -13,6 +13,11 @@ export default function App() {
   const { getServices, services } = useServices();
   const { getStylists, stylists } = useStylists();
 
+  const handleClick = (id: string) => {
+    const element = document.getElementById(id);
+    element?.scrollIntoView({ behavior: "smooth" });
+  };
+
   useEffect(() => {
     getServices();
     getStylists();
@@ -39,11 +44,15 @@ export default function App() {
         </p>
 
         <div className="flex flex-row gap-4 text-white w-full">
-          <button className="cursor-pointer p-3 text-center rounded-full h-1/2 bg-[#35251B] flex flex-row items-center gap-1">
+          <button
+            onClick={() => handleClick("appointment")}
+            className="cursor-pointer p-3 text-center rounded-full h-1/2 bg-[#35251B] flex flex-row items-center gap-1">
             Agendar um horário
             <ArrowRight />
           </button>
-          <button className="cursor-pointer border border-white w-40 h-1/2 backdrop-blur-sm p-3 text-center rounded-full font-medium bg-white/20">
+          <button
+            onClick={() => handleClick("services")}
+            className="cursor-pointer border border-white w-40 h-1/2 backdrop-blur-sm p-3 text-center rounded-full font-medium bg-white/20">
             Ver serviços
           </button>
         </div>
@@ -73,7 +82,9 @@ export default function App() {
           </div>
         </div>
 
-        <div className="h-150 w-full bg-[#F2EADD] flex flex-col items-center pt-8">
+        <div
+          id="services"
+          className="h-150 w-full bg-[#F2EADD] flex flex-col items-center pt-8">
           <h4 className="font-[Cormorant-Garamond] text-lg text-[#CE8E33]">
             CONHEÇA NOSSO TIME
           </h4>
@@ -95,7 +106,7 @@ export default function App() {
           </div>
         </div>
 
-        <div className="flex flex-col items-center pt-8">
+        <div id="appointment" className="flex flex-col items-center pt-8">
           <h4 className="font-[Cormorant-Garamond] text-lg text-[#CE8E33]">
             A G E N D A M E N T O
           </h4>
