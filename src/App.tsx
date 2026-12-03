@@ -59,7 +59,7 @@ export default function App() {
       </div>
 
       <section className="bg-[#FCF8F1]">
-        <div className="p-14">
+        <div className="p-14" id="services">
           <h3 className="font-[Cormorant-Garamond] text-lg text-[#CE8E33]">
             Nosso menu
           </h3>
@@ -82,9 +82,7 @@ export default function App() {
           </div>
         </div>
 
-        <div
-          id="services"
-          className="h-150 w-full bg-[#F2EADD] flex flex-col items-center pt-8">
+        <div className="h-150 w-full bg-[#F2EADD] flex flex-col items-center pt-8">
           <h4 className="font-[Cormorant-Garamond] text-lg text-[#CE8E33]">
             CONHEÇA NOSSO TIME
           </h4>
