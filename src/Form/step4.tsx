@@ -3,8 +3,9 @@ import { Textarea } from "../components/ui/textarea";
 import { Separator } from "../components/ui/separator";
 import { Sparkles, Calendar, User } from "lucide-react";
 import type { NewStepFour } from "../schema/newAppointments";
-import { useFormContext } from "react-hook-form";
-import { useAppointment } from "../hooks/useAppointment";
+import type { PrevAppointment } from "../types/appointment";
+import { useFormContext, useWatch } from "react-hook-form";
+// import { useAppointment } from "../hooks/useAppointment";
 
 import {
   FormControl,
@@ -13,11 +14,19 @@ import {
   FormMessage,
 } from "../components/ui/form";
 
-export function Step4() {
+export function Step4({ ...props }: PrevAppointment) {
   const { control } = useFormContext<NewStepFour>();
-  const { booked, form } = useAppointment();
+  // const { booked, form } = useAppointment();
+  
+  const watchedValue = useWatch({
+    name: ["step1.id", "step2.id", "step3.day", "step3.time"],
+  });
 
-  const bookingInfo = form.getValues();
+  console.log("STEP 1 VALUE: ", watchedValue?.[0]);
+  console.log("STEP 2 VALUE: ", watchedValue?.[1]);
+  console.log("STEP 3 (DAY) VALUE: ", watchedValue?.[2]);
+  console.log("STEP 3 (TIME) VALUE: ", watchedValue?.[3]);
+  // os console.log aparecem mas não no card
 
   return (
     <div className="flex flex-row w-full justify-between gap-12">
@@ -90,40 +99,44 @@ export function Step4() {
         <div className="flex flex-col gap-2 mt-4 mb-4">
           <div className="flex flex-row gap-2 items-start">
             <Sparkles size={18} className="text-[#CE8E33]" />
-            <div key={bookingInfo.step1.id}>
-              <p>{String(booked?.service.name)}</p>
+            <div key={watchedValue?.[0]}>
+              <p>{props.service.name}</p> {/* Nome do serviço */}
               <p className="text-muted-foreground">
-                {String(booked?.service.description)}
+                {props.service.duration} {/* Duração do serviço */}
               </p>
             </div>
           </div>
           <div
             className="flex flex-row gap-2 items-start"
-            key={bookingInfo.step2.id}>
+            key={watchedValue?.[1]}>
             <User size={18} className="text-[#CE8E33]" />
             <div>
-              <p>{String(booked?.stylist.name)}</p>
+              <p>{props.stylist.name}</p> {/* Nome do profissional */}
               <p className="text-muted-foreground">
-                {String(booked?.stylist.specialistIn)}
-              </p>
+                {String(props.stylist.specialistIn)}
+              </p>{" "}
+              {/* Especialidade do profissional */}
             </div>
           </div>
           <div className="flex flex-row gap-2 items-start">
             <Calendar size={18} className="text-[#CE8E33]" />
             <div>
-              <p>{bookingInfo.step3.day}</p>
-              <p className="text-muted-foreground">
-                {bookingInfo.step3.time}
-              </p>
+              <p>{props.schedule.day}</p>
+              {/* Dia */}
+              <p className="text-muted-foreground">{props.schedule.time}</p>
+              {/* Horário */}
             </div>
           </div>
         </div>
         <Separator />
         <div
           className="flex flex-row justify-between mt-4 font-[IM-FELL-French-Canon] text-lg"
-          key={bookingInfo.step1.id}>
+          key={watchedValue?.[0]}>
+          {" "}
+          {/* ID do serviço */}
           <p className="text-[#795B53]">Total</p>
-          <p>R$ {String(booked?.service.price)}</p>
+          <p>R$ {props.service.price}</p>
+          {/* Preço do serviço */}
         </div>
       </div>
     </div>
