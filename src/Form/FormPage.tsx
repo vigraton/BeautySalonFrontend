@@ -15,8 +15,9 @@ import type { PrevAppointment } from "../types/appointment";
 export function FormPage() {
   const { stepper, form, createBooking, booked } = useAppointment();
   // const watchedValue = useWatch({
-  //     name: ["step1.id", "step2.id", "step3.day", "step3.time"],
-  //   });
+  //   control: form.control,
+  //   name: ["step1.id", "step2.id", "step3.day", "step3.time"],
+  // });
 
   const props: PrevAppointment = {
     schedule: { day: "", time: "" },

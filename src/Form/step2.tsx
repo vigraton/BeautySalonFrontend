@@ -28,7 +28,7 @@ export function Step2() {
                 selected={field.value === stylist.id}
                 onClick={() => {
                   field.onChange(stylist.id);
-                  console.log("SELECTED stylist: ", stylist.name);
+                  // console.log("SELECTED stylist: ", stylist.name);
                 }}
               />
             ))}
