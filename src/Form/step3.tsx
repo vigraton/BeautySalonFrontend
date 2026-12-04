@@ -40,7 +40,7 @@ export function Step3() {
                   shouldDirty: true,
                   shouldValidate: true,
                 });
-                console.log("FORMATTED DATE: ", formattedDate);
+                // console.log("FORMATTED DATE: ", formattedDate);
               }}
             />
             <>
@@ -69,7 +69,7 @@ export function Step3() {
                     value={selectedTime}
                     onClick={() => {
                       setValue("step3.time", String(schedule));
-                      console.log("SCHEDULE: ", String(schedule));
+                      // console.log("SCHEDULE: ", String(schedule));
                     }}
                     key={String(schedule)}
                     className={cn(
