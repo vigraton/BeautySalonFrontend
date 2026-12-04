@@ -5,7 +5,6 @@ import { Sparkles, Calendar, User } from "lucide-react";
 import type { NewStepFour } from "../schema/newAppointments";
 import type { PrevAppointment } from "../types/appointment";
 import { useFormContext, useWatch } from "react-hook-form";
-// import { useAppointment } from "../hooks/useAppointment";
 
 import {
   FormControl,
@@ -16,17 +15,22 @@ import {
 
 export function Step4({ ...props }: PrevAppointment) {
   const { control } = useFormContext<NewStepFour>();
-  // const { booked, form } = useAppointment();
-  
+
   const watchedValue = useWatch({
     name: ["step1.id", "step2.id", "step3.day", "step3.time"],
   });
 
-  console.log("STEP 1 VALUE: ", watchedValue?.[0]);
-  console.log("STEP 2 VALUE: ", watchedValue?.[1]);
-  console.log("STEP 3 (DAY) VALUE: ", watchedValue?.[2]);
-  console.log("STEP 3 (TIME) VALUE: ", watchedValue?.[3]);
-  // os console.log aparecem mas não no card
+  function getMonthNumber(monthNumber: number): string {
+    const date = new Date(0, monthNumber - 1);
+    return date.toLocaleString("default", {
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+    });
+  }
+  
+  const formattedDate = watchedValue[2] ? getMonthNumber(Number(props.schedule.day)) : ""
+  console.log("DATA FORMATADA: ", formattedDate)
 
   return (
     <div className="flex flex-row w-full justify-between gap-12">
@@ -121,16 +125,16 @@ export function Step4({ ...props }: PrevAppointment) {
           <div className="flex flex-row gap-2 items-start">
             <Calendar size={18} className="text-[#CE8E33]" />
             <div>
-              <p>{props.schedule.day}</p>
+              <p className="text-foreground">{formattedDate}</p>
               {/* Dia */}
-              <p className="text-muted-foreground">{props.schedule.time}</p>
+              <p className="text-muted-foreground">{watchedValue?.[3]}</p>
               {/* Horário */}
             </div>
           </div>
         </div>
         <Separator />
         <div
-          className="flex flex-row justify-between mt-4 font-[IM-FELL-French-Canon] text-lg"
+          className="flex flex-row justify-between mt-4 font-[IM-FELL-French-Canon] text-lg "
           key={watchedValue?.[0]}>
           {" "}
           {/* ID do serviço */}
