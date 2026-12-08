@@ -9,25 +9,9 @@ import { StepperList } from "../Stepper";
 import { Button } from "../components/ui/button";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useAppointment } from "../hooks/useAppointment";
-import type { PrevAppointment } from "../types/appointment";
-// import { useWatch } from "react-hook-form";
 
 export function FormPage() {
   const { stepper, form, createBooking, booked } = useAppointment();
-  // const watchedValue = useWatch({
-  //   control: form.control,
-  //   name: ["step1.id", "step2.id", "step3.day", "step3.time"],
-  // });
-
-  const props: PrevAppointment = {
-    schedule: { day: "", time: "" },
-    service: { duration: "", id: "", name: "", price: 0 },
-    stylist: {
-      id: "",
-      name: "",
-      specialistIn: "",
-    },
-  };
 
   async function handleSubmit() {
     try {
@@ -55,7 +39,7 @@ export function FormPage() {
                 step1: () => <Step1 />,
                 step2: () => <Step2 />,
                 step3: () => <Step3 />,
-                step4: () => <Step4 {...props} />,
+                step4: () => <Step4 />,
               })}
             </>
           )}

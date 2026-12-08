@@ -4,7 +4,6 @@ import { useServices } from "../hooks/useServices";
 import { useEffect } from "react";
 import { Controller, useFormContext } from "react-hook-form";
 import type {
-  // NewAppointmentSchema,
   NewStepOne
 } from "../schema/newAppointments";
 

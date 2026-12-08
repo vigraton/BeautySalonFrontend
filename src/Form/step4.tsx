@@ -3,7 +3,6 @@ import { Textarea } from "../components/ui/textarea";
 import { Separator } from "../components/ui/separator";
 import { Sparkles, Calendar, User } from "lucide-react";
 import type { NewStepFour } from "../schema/newAppointments";
-import type { PrevAppointment } from "../types/appointment";
 import { useFormContext, useWatch } from "react-hook-form";
 
 import {
@@ -12,25 +11,36 @@ import {
   FormItem,
   FormMessage,
 } from "../components/ui/form";
+import { useServices } from "../hooks/useServices";
+import { useEffect } from "react";
+import { useStylists } from "../hooks/useStylists";
 
-export function Step4({ ...props }: PrevAppointment) {
+export function Step4() {
   const { control } = useFormContext<NewStepFour>();
+  const { services, getServices } = useServices();
+  const { stylists, getStylists } = useStylists();
 
-  const watchedValue = useWatch({
-    name: ["step1.id", "step2.id", "step3.day", "step3.time"],
-  });
+  const service = useWatch({ name: "step1.id" });
+  const stylist = useWatch({ name: "step2.id" });
+  const day = useWatch({ name: "step3.day" });
+  const time = useWatch({ name: "step3.time" });
 
-  function getMonthNumber(monthNumber: number): string {
-    const date = new Date(0, monthNumber - 1);
-    return date.toLocaleString("default", {
+  const serviceMapping = services.find((s) => s.id === service);
+  const stylistMapping = stylists.find((s) => s.id === stylist);
+
+  function getMonth(date: string): string {
+    const selectedDate = new Date(date);
+    return selectedDate.toLocaleString("default", {
       day: "numeric",
       month: "long",
       year: "numeric",
     });
   }
-  
-  const formattedDate = watchedValue[2] ? getMonthNumber(Number(props.schedule.day)) : ""
-  console.log("DATA FORMATADA: ", formattedDate)
+
+  useEffect(() => {
+    getServices();
+    getStylists();
+  }, []);
 
   return (
     <div className="flex flex-row w-full justify-between gap-12">
@@ -103,44 +113,39 @@ export function Step4({ ...props }: PrevAppointment) {
         <div className="flex flex-col gap-2 mt-4 mb-4">
           <div className="flex flex-row gap-2 items-start">
             <Sparkles size={18} className="text-[#CE8E33]" />
-            <div key={watchedValue?.[0]}>
-              <p>{props.service.name}</p> {/* Nome do serviço */}
+            <div key={serviceMapping?.id}>
+              <p>{serviceMapping?.name}</p>
               <p className="text-muted-foreground">
-                {props.service.duration} {/* Duração do serviço */}
+                {serviceMapping?.duration}
               </p>
             </div>
           </div>
           <div
             className="flex flex-row gap-2 items-start"
-            key={watchedValue?.[1]}>
+            key={stylistMapping?.id}>
             <User size={18} className="text-[#CE8E33]" />
             <div>
-              <p>{props.stylist.name}</p> {/* Nome do profissional */}
+              <p>{stylistMapping?.name}</p>
               <p className="text-muted-foreground">
-                {String(props.stylist.specialistIn)}
+                {stylistMapping?.specialistIn}
               </p>{" "}
-              {/* Especialidade do profissional */}
             </div>
           </div>
           <div className="flex flex-row gap-2 items-start">
             <Calendar size={18} className="text-[#CE8E33]" />
             <div>
-              <p className="text-foreground">{formattedDate}</p>
-              {/* Dia */}
-              <p className="text-muted-foreground">{watchedValue?.[3]}</p>
-              {/* Horário */}
+              <p className="text-foreground text-nowrap">{getMonth(day)}</p>
+              <p className="text-muted-foreground">{time}</p>
             </div>
           </div>
         </div>
         <Separator />
         <div
           className="flex flex-row justify-between mt-4 font-[IM-FELL-French-Canon] text-lg "
-          key={watchedValue?.[0]}>
+          key={serviceMapping?.id}>
           {" "}
-          {/* ID do serviço */}
           <p className="text-[#795B53]">Total</p>
-          <p>R$ {props.service.price}</p>
-          {/* Preço do serviço */}
+          <p>R$ {serviceMapping?.price}</p>
         </div>
       </div>
     </div>
