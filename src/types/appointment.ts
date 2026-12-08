@@ -32,22 +32,3 @@ export interface AppointmentResponse {
     };
   };
 }
-
-// Interface para colocar no card do step4 - reuni as respostas do step1 ao step3
-export interface PrevAppointment {
-  stylist: {
-    id: string;
-    name: string;
-    specialistIn: string;
-  };
-  service: {
-    id: string;
-    name: string;
-    duration: string;
-    price: number;
-  };
-  schedule: {
-    day: string;
-    time: string;
-  };
-}

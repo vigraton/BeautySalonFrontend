@@ -4,7 +4,6 @@ import { useServices } from "../hooks/useServices";
 import { useEffect } from "react";
 import { Controller, useFormContext } from "react-hook-form";
 import type {
-  // NewAppointmentSchema,
   NewStepOne
 } from "../schema/newAppointments";
 
@@ -40,7 +39,7 @@ export function Step1() {
                 selected={field.value === service.id}
                 onClick={() => {
                   field.onChange(service.id);
-                  console.log("SELECTED SERVICE: ", service.name);
+                  // console.log("SELECTED SERVICE: ", service.name);
                 }}
               />
             ))}
