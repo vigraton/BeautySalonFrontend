@@ -28,7 +28,7 @@ export function Step4() {
   const serviceMapping = services.find((s) => s.id === service);
   const stylistMapping = stylists.find((s) => s.id === stylist);
 
-  function getMonth(date: string): string {
+  function formatDate(date: string): string {
     const selectedDate = new Date(date);
     return selectedDate.toLocaleString("default", {
       day: "numeric",
@@ -134,7 +134,7 @@ export function Step4() {
           <div className="flex flex-row gap-2 items-start">
             <Calendar size={18} className="text-[#CE8E33]" />
             <div>
-              <p className="text-foreground text-nowrap">{getMonth(day)}</p>
+              <p className="text-foreground text-nowrap">{formatDate(day)}</p>
               <p className="text-muted-foreground">{time}</p>
             </div>
           </div>
