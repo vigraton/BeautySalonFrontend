@@ -67,7 +67,7 @@ export default function App() {
             <h1>Serviços para você</h1>
           </div>
 
-          <div className="grid grid-cols-2 gap-4 mt-8 pr-20 pl-20">
+          <div className="grid grid-cols-2 gap-4 w-full">
             {services.length > 0 ? (
               services?.map((service) => (
                 <ServiceCard
