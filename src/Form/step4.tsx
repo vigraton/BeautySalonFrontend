@@ -4,7 +4,7 @@ import { Separator } from "../components/ui/separator";
 import { Sparkles, Calendar, User } from "lucide-react";
 import type { NewStepFour } from "../schema/newAppointments";
 import { useFormContext, useWatch } from "react-hook-form";
-
+import { formatDate } from "../utils/formatDate";
 import {
   FormControl,
   FormField,
@@ -27,15 +27,6 @@ export function Step4() {
 
   const serviceMapping = services.find((s) => s.id === service);
   const stylistMapping = stylists.find((s) => s.id === stylist);
-
-  function formatDate(date: string): string {
-    const selectedDate = new Date(date);
-    return selectedDate.toLocaleString("default", {
-      day: "numeric",
-      month: "long",
-      year: "numeric",
-    });
-  }
 
   useEffect(() => {
     getServices();
@@ -108,7 +99,7 @@ export function Step4() {
           )}
         />
       </div>
-      <div className="w-[40%] bg-[#F7F2EA] rounded-2xl p-6">
+      <div className="w-[60%] bg-[#F7F2EA] rounded-2xl p-6">
         <p className="text-[#CE8E33] font-medium">SEU AGENDAMENTO</p>
         <div className="flex flex-col gap-2 mt-4 mb-4">
           <div className="flex flex-row gap-2 items-start">
@@ -126,7 +117,7 @@ export function Step4() {
             <User size={18} className="text-[#CE8E33]" />
             <div>
               <p>{stylistMapping?.name}</p>
-              <p className="text-muted-foreground">
+              <p className="text-muted-foreground text-nowrap">
                 {stylistMapping?.specialistIn}
               </p>{" "}
             </div>

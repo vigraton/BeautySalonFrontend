@@ -1,20 +1,12 @@
 import type { AppointmentResponse } from "../types/appointment";
 import type { NewStepThree } from "../schema/newAppointments";
 import { useFormContext } from "react-hook-form";
+import { formatDate } from "../utils/formatDate";
 
 export function BookingCard({ createdBooking }: AppointmentResponse) {
   const { getValues } = useFormContext<NewStepThree>();
   const settledTime = getValues("step3.time");
   const formattedTime = new Date(`${settledTime}T00:00:00`) ? settledTime : "";
-
-  function formatDate(date: string): string {
-    const settledDate = new Date(date);
-    return settledDate.toLocaleString("default", {
-      day: "numeric",
-      month: "long",
-      year: "numeric",
-    });
-  }
 
   return (
     <div className="grid grid-cols-3 w-full gap-4" key={createdBooking.id}>
