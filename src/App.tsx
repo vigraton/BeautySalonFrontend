@@ -66,20 +66,19 @@ export default function App() {
           <div className="font-[IM-FELL-French-Canon] text-lg ">
             <h1>Serviços para você</h1>
           </div>
-
-          <div className="grid grid-cols-2 gap-4 mt-8 pr-20 pl-20">
-            {services.length > 0 ? (
-              services?.map((service) => (
+          {services.length > 0 ? (
+            services?.map((service) => (
+              <div className="grid grid-cols-2 gap-4 w-full">
                 <ServiceCard
                   key={service.id}
                   services={service}
                   mode="default"
                 />
-              ))
-            ) : (
-              <LoadingCard variant="sleep" />
-            )}
-          </div>
+              </div>
+            ))
+          ) : (
+            <LoadingCard variant="sleep" />
+          )}
         </div>
 
         <div className="h-150 w-full bg-[#F2EADD] flex flex-col items-center pt-8">
