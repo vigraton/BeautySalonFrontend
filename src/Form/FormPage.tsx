@@ -27,7 +27,7 @@ export function FormPage() {
 
   return (
     <FormLayout>
-      <StepperList stepper={stepper} />
+      {!booked && <StepperList stepper={stepper} />}
 
       <Form {...form}>
         <form onSubmit={form.handleSubmit(handleSubmit)}>
