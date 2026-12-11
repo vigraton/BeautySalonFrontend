@@ -30,9 +30,7 @@ export function BookingCard({ createdBooking }: AppointmentResponse) {
           {formatDate(createdBooking.schedule.day)} às {formattedTime}
         </p>
       </div>
-      <div
-        className="bg-[#F7F2EA] text-left p-4 rounded-xl"
-        key={createdBooking.service.id}>
+      <div className="bg-[#F7F2EA] text-left p-4 rounded-xl">
         <p className="font-medium text-[#CE8E33]">PREÇO</p>
         <p>R$ {createdBooking.service.price}</p>
       </div>
