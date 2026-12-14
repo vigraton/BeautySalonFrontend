@@ -25,13 +25,13 @@ export default function App() {
 
   return (
     <div className="flex flex-col">
-      <div className="flex flex-col p-8 items-start gap-y-5 min-h-screen justify-center">
+      <div className="flex flex-col pl-90 items-start gap-y-5 min-h-screen justify-center">
         <h3 className="flex flex-row items-center gap-4 font-[Cormorant-Garamond] text-lg text-[#CE8E33]">
           CABELO <span className="h-1.5 w-1.5 rounded-full bg-[#CE8E33]" />{" "}
           UNHAS <span className="h-1.5 w-1.5 rounded-full bg-[#CE8E33]" /> PELE
         </h3>
 
-        <div className="text-white font-[IM-FELLFrench-Canon] text-lg">
+        <div className="text-white font-[IM-FELLFrench-Canon] text-4xl">
           <h1>
             A arte de sentir
             <br />
@@ -67,7 +67,7 @@ export default function App() {
             <h1>Serviços para você</h1>
           </div>
 
-          <div className="grid grid-cols-2 gap-4 w-full">
+          <div className="grid grid-cols-2 gap-4 w-full pr-80 pl-80">
             {services.length > 0 ? (
               services?.map((service) => (
                 <ServiceCard
