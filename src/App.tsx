@@ -60,11 +60,13 @@ export default function App() {
 
       <section className="bg-[#FCF8F1]">
         <div className="p-14" id="services">
-          <h3 className="font-[Cormorant-Garamond] text-lg text-[#CE8E33]">
-            Nosso menu
-          </h3>
-          <div className="font-[IM-FELL-French-Canon] text-lg ">
-            <h1>Serviços para você</h1>
+          <div className="pl-80">
+            <h3 className="font-[Cormorant-Garamond] text-lg text-[#CE8E33]">
+              Nosso menu
+            </h3>
+            <div className="font-[IM-FELL-French-Canon] text-lg ">
+              <h1>Serviços para você</h1>
+            </div>
           </div>
 
           <div className="grid grid-cols-2 gap-4 w-full pr-80 pl-80">
