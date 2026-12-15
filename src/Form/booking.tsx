@@ -2,10 +2,8 @@ import { Check } from "lucide-react";
 import type { AppointmentResponse } from "../types/appointment";
 import { BookingCard } from "../components/BookingCard";
 import { Button } from "../components/ui/button";
-import { useAppointment } from "../hooks/useAppointment";
 
-export function Booking({ createdBooking }: AppointmentResponse) {
-  const { stepper } = useAppointment();
+export function Booking({ createdBooking, onReset }: AppointmentResponse) {
 
   return (
     <div className="flex flex-col gap-y-8 justify-center items-center">
@@ -21,12 +19,10 @@ export function Booking({ createdBooking }: AppointmentResponse) {
           {createdBooking.userDetails.email}
         </p>
       </div>
-      <BookingCard key={createdBooking.id} createdBooking={createdBooking} />
+      <BookingCard key={createdBooking.id} onReset={onReset} createdBooking={createdBooking} />
       <Button
         type="reset"
-        onClick={() => {
-          stepper.reset({ keepCompleted: true, keepData: true });
-        }}
+        onClick={onReset}
         className="bg-[#FCF8F1] hover:bg-[#F6ECDA] cursor-pointer rounded-full border border-[#E4DDD3] text-[#221811] w-1/4">
         Novo agendamento
       </Button>

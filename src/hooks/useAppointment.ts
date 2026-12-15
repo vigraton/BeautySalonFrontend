@@ -48,7 +48,23 @@ export function useAppointment() {
     }
   }
 
+  async function resetForm() {
+    const result = await stepper.reset();
+    try {
+      form.reset()
+      setBooked(null)
+    } catch (error) {
+      if (!result.accepted) {
+        console.error("RESET REJECTED: ", error);
+        return;
+      }
+      console.error("RESET ERROR: ", error);
+    }
+  }
+
   return {
+    // reseted,
+    resetForm,
     createBooking,
     form,
     useStepper,

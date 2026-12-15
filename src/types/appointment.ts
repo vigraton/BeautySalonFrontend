@@ -1,4 +1,5 @@
 export interface AppointmentResponse {
+  onReset?: () => void
   createdBooking: {
     id: string;
     user_id: string;
