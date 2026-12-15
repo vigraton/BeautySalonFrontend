@@ -11,7 +11,7 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useAppointment } from "../hooks/useAppointment";
 
 export function FormPage() {
-  const { stepper, form, createBooking, booked } = useAppointment();
+  const { stepper, form, createBooking, booked, resetForm } = useAppointment();
 
   async function handleSubmit() {
     try {
@@ -32,7 +32,7 @@ export function FormPage() {
       <Form {...form}>
         <form onSubmit={form.handleSubmit(handleSubmit)}>
           {booked ? (
-            <Booking createdBooking={booked!} />
+            <Booking createdBooking={booked!} onReset={resetForm} />
           ) : (
             <>
               {stepper.match({
