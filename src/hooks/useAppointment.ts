@@ -63,7 +63,6 @@ export function useAppointment() {
   }
 
   return {
-    // reseted,
     resetForm,
     createBooking,
     form,
